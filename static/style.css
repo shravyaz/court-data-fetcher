@@ -1,0 +1,36 @@
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f3f3f3;
+    padding: 20px;
+}
+.container {
+    max-width: 600px;
+    margin: auto;
+    background-color: #fff;
+    padding: 25px;
+    border-radius: 8px;
+    box-shadow: 0 0 10px rgba(0,0,0,0.1);
+}
+h1 {
+    text-align: center;
+}
+form {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+input, select, button {
+    padding: 10px;
+    font-size: 16px;
+}
+.result-box {
+    margin-top: 20px;
+    background-color: #e6ffe6;
+    padding: 15px;
+    border-radius: 5px;
+}
+.error {
+    margin-top: 20px;
+    color: red;
+    font-weight: bold;
+}

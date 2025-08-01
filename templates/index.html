@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Court Data Fetcher</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h1>🏛️ Court Data Fetcher App</h1>
+        <form method="POST">
+            <select name="case_type" required>
+                <option value="">-- Select Case Type --</option>
+                <option value="Civil">Civil</option>
+                <option value="Criminal">Criminal</option>
+            </select>
+            <input type="text" name="case_number" placeholder="Case Number" required>
+            <input type="text" name="filing_year" placeholder="Filing Year" required>
+            <button type="submit">🔍 Fetch Case Details</button>
+        </form>
+
+        {% if result %}
+            <div class="result-box">
+                <h2>✅ Case Details:</h2>
+                <p><strong>Petitioner:</strong> {{ result.petitioner }}</p>
+                <p><strong>Respondent:</strong> {{ result.respondent }}</p>
+                <p><strong>Filing Date:</strong> {{ result.filing_date }}</p>
+                <p><strong>Next Hearing:</strong> {{ result.next_hearing }}</p>
+                <p><strong>Latest Order:</strong> <a href="{{ result.latest_order }}" target="_blank">Download PDF</a></p>
+            </div>
+        {% elif error %}
+            <p class="error">{{ error }}</p>
+        {% endif %}
+    </div>
+</body>
+</html>
